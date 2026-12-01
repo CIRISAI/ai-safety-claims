@@ -115,6 +115,11 @@ def test_contribute():
         assert any("identical to fixture rows" in b for b in rep.blocking)
         assert any("fictional fixture values" in b for b in rep.blocking)
         assert contribute.submit(copied, allow_not_qualifying=True, root=root) == 1 and copied.exists()
+        # Every machine check of the qualifying m04-yes fixture is met, exercised bars included, so it is 100% complete.
+        contract = contribute._latest_contract("market-04")
+        met = {contribute._line_check_id(line) for line in rep.met}
+        assert set(contribute.completeness_check_ids(contract)) <= met, "an exercised bar never counts as met"
+        assert contribute.completeness_percent(contract, rep) == 100
         try:
             contribute.adjudicate_start(copied.name, "maintainer", root=root)
             raise AssertionError("a sketch was adjudicated")

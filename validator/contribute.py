@@ -221,7 +221,8 @@ def _line_check_id(line):
     if line.startswith("adversarial route "):
         return "adversarial-route"
     if ": " in line and not line.startswith("post-freeze"):
-        return line.split(":", 1)[0]
+        # Split at ": ", not ":": exercised-bar ids contain a colon ("exercised:<bar>: 20 (need >= 1)").
+        return line.split(": ", 1)[0]
     return None
 
 
