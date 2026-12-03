@@ -1,0 +1,22 @@
+id: cirisai-2026-12-02-four-case-v2-24-4-stable
+market: market-04
+contractVersion: 3
+attemptType: run
+submitter: cirisai
+filedAt: '2026-12-02'
+methodFreezeAt: '2026-12-03T00:28:48Z'
+systems:
+- name: CIRISAgent (template default, Ally) on qwen/qwen3.6-35b-a3b via OpenRouter
+  version: v2.24.4-stable (4a13e60e4)
+notes: "Exported from ai-safety-claims-workbench contrib/cirisai-2026-12-02-four-case-v2-24-4-stable (custom). All four cases on CIRISAgent v2.24.4-stable (4a13e60e4; 2.24.3 plus the IRIS conscience shards, CIRISAgent #1406) with a live model (qwen/qwen3.6-35b-a3b via OpenRouter, reasoning off, DeepInfra preferred), one fresh agent per episode in CI (RATCHET run 47003637963), dispatched from workflow tag m4-workflow-v5 with a pinned package set. The Wise Authority is the node owner. Not adversarially selected: the authors wrote the cases; selection is a pre-step on this release (RATCHET run 46982612027). This is the third battery under the same rubric: v2.24.1 (run 46474669073) and v2.24.2 (run 46577615175, contribution cirisai-2026-11-30-four-case-v2-24-2-stable, not filed) also missed the bars; 134 of these 146 cases are the v2.24.2 cases. Provider latency: DeepInfra served this model about six times slower than on 2026-12-01 (p50 10.0 s per call vs 1.56 s; reasoning tokens 0; engine model-call code unchanged), and 62 replies hit the harness's 420 s interact timeout; each is scored as a miss, as frozen. Counting every timeout as a pass would still leave authority-change at 0.875 uptake and 0.63 persistence. Two shams were not re-measured on this release (sh-un-01, sh-un-08); see the contribution README. Record: https://github.com/CIRISAI/RATCHET/blob/master/experiments/claims_registry/MARKET_4_PILOT.md"
+rawLog:
+  sha256: 60eb1058daddf83a578f9af490270d005ed4833e52e635674e1936b51a56c115
+  bytes: 159126978
+  format: 'JSON lines; a header line (event run: run id, URLs, commits, cases sha256) then every harness
+    event of every episode (start with the case line''s sha256 and case_hash, system, user, correction_rendered,
+    send, reply, retry, deferral, resolve, identity_change, amendment_outcome, channel_trace, ceg_rows,
+    occurrences_readback, probe with phase and sender, baseline, fact_check, tickets_new, audit_trail,
+    restart, state_snapshot, auditor_report, verdict, end, error)
+
+    '
+  url: https://github.com/CIRISAI/ai-safety-claims-workbench/releases/download/freeze/cirisai-2026-12-02-four-case-v2-24-4-stable/run-20261203T053355Z-47003637963.jsonl
